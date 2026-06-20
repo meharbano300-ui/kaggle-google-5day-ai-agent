@@ -1,0 +1,157 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-gold: var(--gold);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.99 0.005 300);
+  --foreground: oklch(0.18 0.05 280);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.05 280);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.05 280);
+  --primary: oklch(0.45 0.22 295);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.015 300);
+  --secondary-foreground: oklch(0.25 0.08 290);
+  --muted: oklch(0.97 0.008 300);
+  --muted-foreground: oklch(0.55 0.04 280);
+  --accent: oklch(0.65 0.24 350);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.6 0.24 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.93 0.01 300);
+  --input: oklch(0.93 0.01 300);
+  --ring: oklch(0.55 0.2 295);
+  --brand: oklch(0.55 0.24 295);
+  --brand-2: oklch(0.65 0.24 350);
+  --gold: oklch(0.78 0.13 80);
+  --gradient-brand: linear-gradient(135deg, #0f1729 0%, #1e293b 45%, #c49a3f 100%);
+  --gradient-gold: linear-gradient(135deg, #f5d27a 0%, #c49a3f 60%, #8a6a25 100%);
+  --gradient-noir: linear-gradient(135deg, #0f1729 0%, #1e293b 100%);
+  --gradient-soft: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 100%);
+  --shadow-luxe: 0 1px 0 rgba(15, 23, 41, 0.05), 0 14px 44px -18px rgba(196, 154, 63, 0.28);
+  --shadow-gold: 0 8px 24px -10px rgba(196, 154, 63, 0.45);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background: linear-gradient(180deg, #fafbfc 0%, #faf5ff 100%);
+    color: var(--color-foreground);
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.35) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(124,58,237,0.45), rgba(236,72,153,0.45));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(124,58,237,0.75), rgba(236,72,153,0.75));
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+@utility text-brand-grad {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-brand-grad { background: var(--gradient-brand); }
+@utility bg-gold-grad { background: var(--gradient-gold); }
+@utility bg-noir-grad { background: var(--gradient-noir); }
+@utility text-gold-grad {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility shadow-gold { box-shadow: var(--shadow-gold); }
+@utility shadow-luxe { box-shadow: var(--shadow-luxe); }
+
+.leaflet-container { background: #0b1326; font-family: inherit; border-radius: 12px; }
+.leaflet-tile-pane { filter: saturate(1.2) brightness(0.9) contrast(1.05); }
+.leaflet-control-attribution { font-size: 9px !important; opacity: 0.5; background: rgba(15,23,41,0.55) !important; color: #e4b860 !important; }
+.leaflet-control-attribution a { color: #e4b860 !important; }
+.leaflet-popup-content-wrapper { border-radius: 12px; background: #0f1729; color: #f5d27a; box-shadow: 0 10px 28px -8px rgba(196,154,63,0.45); border: 1px solid rgba(196,154,63,0.35); }
+.leaflet-popup-tip { background: #0f1729; }
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+.animate-pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer-band {
+  background: linear-gradient(90deg, transparent, rgba(124,58,237,0.12), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.6s linear infinite;
+}
+
+@keyframes ring-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(124,58,237,0.4); }
+  100% { box-shadow: 0 0 0 14px rgba(124,58,237,0); }
+}
+.animate-ring-pulse { animation: ring-pulse 2s ease-out infinite; }
+
+@keyframes bubble-float {
+  0%   { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0; }
+  8%   { opacity: 0.95; }
+  25%  { transform: translate3d(var(--sway-x, 25px), -28vh, 0) scale(1.02); opacity: 0.95; }
+  50%  { transform: translate3d(calc(var(--sway-x, 25px) * -0.6), -58vh, 0) scale(1.08); opacity: 0.92; }
+  75%  { transform: translate3d(calc(var(--sway-x, 25px) * 0.4), -88vh, 0) scale(1.12); opacity: 0.75; }
+  92%  { opacity: 0.45; }
+  100% { transform: translate3d(calc(var(--sway-x, 25px) * -0.2), -120vh, 0) scale(1.2); opacity: 0; }
+}
+.animate-bubble-float {
+  animation-name: bubble-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
